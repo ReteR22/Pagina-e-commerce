@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+}
+
+.container-page {
+  @apply max-w-7xl mx-auto px-4;
+}
+
+.card {
+  @apply rounded-xl shadow-soft bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-lg px-4 py-2 font-semibold transition-colors;
+}
+
+.btn-primary {
+  @apply text-white;
+  background-color: var(--brand-color);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.95);
+}
+
+.btn-secondary {
+  @apply text-neutral-900;
+  background-color: var(--brand-secondary);
+}
+
+.btn-secondary:hover {
+  filter: brightness(0.95);
+}
+
+.text-brand {
+  color: var(--brand-color);
+}

@@ -1,0 +1,1 @@
+import{b as a,d as n,j as t,N as r}from"./index-Bqyr051b.js";function i({children:o}){const{user:e}=a(),s=n();return e?e.role!=="ADMIN"?t.jsx(r,{to:"/",replace:!0}):t.jsx(t.Fragment,{children:o}):t.jsx(r,{to:"/login",replace:!0,state:{from:s}})}export{i as default};

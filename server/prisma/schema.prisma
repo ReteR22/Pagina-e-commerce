@@ -1,0 +1,77 @@
+// Prisma schema for MySQL
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("CLIENT")
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+
+model Category {
+  id    Int     @id @default(autoincrement())
+  name  String
+  slug  String  @unique
+  products ProductCategory[]
+}
+
+model Product {
+  id          Int               @id @default(autoincrement())
+  title       String
+  slug        String            @unique
+  description String
+  price       Float
+  images      String            @default("[]")
+  stock       Int               @default(0)
+  createdAt   DateTime          @default(now())
+  categories  ProductCategory[]
+  orderItems  OrderItem[]
+}
+
+model ProductCategory {
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+  category  Category @relation(fields: [categoryId], references: [id])
+  categoryId Int
+
+  @@id([productId, categoryId])
+}
+
+model Order {
+  id        Int        @id @default(autoincrement())
+  user      User       @relation(fields: [userId], references: [id])
+  userId    Int
+  total     Float
+  status    String     @default("PENDING")
+  createdAt DateTime   @default(now())
+  items     OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   Int
+  product   Product @relation(fields: [productId], references: [id])
+  productId Int
+  quantity  Int
+  price     Float
+}
+
+model AdminSettings {
+  id               Int    @id @default(autoincrement())
+  primaryColor     String
+  secondaryColor   String
+  logoUrl          String?
+  darkModeDefault  Boolean @default(false)
+  enabledSections  String  @default("[]")
+}

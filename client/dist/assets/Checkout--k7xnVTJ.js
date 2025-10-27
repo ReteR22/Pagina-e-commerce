@@ -1,0 +1,1 @@
+import{j as e}from"./index-Bqyr051b.js";function r(){return e.jsxs("section",{children:[e.jsx("h1",{className:"text-2xl font-bold mb-4",children:"Checkout"}),e.jsx("p",{className:"text-neutral-600 dark:text-neutral-300",children:"Formulario de checkout próximamente."})]})}export{r as default};
